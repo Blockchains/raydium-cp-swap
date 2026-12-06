@@ -6,10 +6,12 @@ use std::ops::DerefMut;
 
 pub mod create_support_mint_associated_owner {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRaypyeDL6y1dUusMgwyeDM5JebjhsSi8aRXobKQ9DcQ");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("Rayv2LG4tFSMizZhMP8aSUYxDPjV8qJtx2NQY9RKYZy");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 #[derive(Accounts)]

@@ -6,10 +6,12 @@ use std::ops::DerefMut;
 
 pub mod create_creator_fee_share_owner {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRayDe7AGe6nFg6egr7D42ECyDf15GV52WFwZAbfUo1R");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("RayFfEhJHWToYRsr8sjVZZkdddBeYxyJazDitpdE7zJ");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 #[derive(Accounts)]

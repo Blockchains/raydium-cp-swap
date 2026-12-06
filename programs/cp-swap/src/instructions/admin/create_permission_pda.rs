@@ -5,10 +5,12 @@ use std::ops::DerefMut;
 
 pub mod create_permission_pda_owner {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRayJkSKsijbcEqdooK4uUGcT6gjbEuwUh7V6Nmqct7M");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("RayqjDRsNEFuPcDE4JpEScwJvwusmHYuNZ3MgET4D7U");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 #[derive(Accounts)]

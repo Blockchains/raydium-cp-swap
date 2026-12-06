@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raydium CPMM on Devnet · Sol.College</title>
+<meta name="description" content="Swap SOL and scUSDC and provide liquidity on Sol.College's own Devnet deployment of Raydium's constant-product AMM (CPMM).">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="center">
+    <h1>Raydium CPMM on Devnet</h1>
+    <p class="sub">Raydium's constant-product AMM, deployed by Sol.College on Solana Devnet. <a href="/explore/raydium-cpmm/">Read the lesson</a></p>
+  </header>
+  <section class="card">
+    <h2>SOL / scUSDC pool</h2>
+    <dl class="grid">
+      <dt>Price</dt><dd data-testid="price" class="mono">loading…</dd>
+      <dt>SOL in pool</dt><dd data-testid="reserve-sol" class="mono">…</dd>
+      <dt>scUSDC in pool</dt><dd data-testid="reserve-usdc" class="mono">…</dd>
+      <dt>LP supply</dt><dd data-testid="lp-supply" class="mono">…</dd>
+      <dt>Trade fee</dt><dd class="mono" data-testid="fee">…</dd>
+    </dl>
+    <p class="small break">Program <a id="prog-link" class="mono"></a> · pool <a id="pool-link" class="mono"></a></p>
+  </section>
+  <section class="card" id="wallet-card">
+    <div id="connect-area" class="center"><button id="connect" class="btn">Connect Wallet</button><div id="wallet-list" class="list" hidden></div></div>
+    <div id="account" hidden>
+      <dl class="grid"><dt>Wallet</dt><dd class="mono break" data-testid="wallet"></dd><dt>SOL</dt><dd class="mono" data-testid="bal-sol"></dd><dt>scUSDC</dt><dd class="mono" data-testid="bal-usdc"></dd></dl>
+      <p class="small">Needs Devnet SOL: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>. Get scUSDC by swapping SOL below.</p>
+    </div>
+  </section>
+  <section class="card" id="swap-card" hidden>
+    <h2>1 · Swap</h2>
+    <div class="seg" role="group" aria-label="Swap direction">
+      <button id="dir-sol" class="segbtn on">SOL → scUSDC</button><button id="dir-usdc" class="segbtn">scUSDC → SOL</button>
+    </div>
+    <label class="field"><span id="swap-unit">You pay (SOL)</span><input id="swap-amt" aria-label="Swap amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <p class="small" data-testid="quote" id="quote">Enter an amount to see the quote.</p>
+    <button id="swap" class="btn wide">Swap (1% max slippage)</button>
+  </section>
+  <section class="card" id="lp-card" hidden>
+    <h2>2 · Provide liquidity</h2>
+    <p class="small">A deposit adds SOL and scUSDC in the pool's current ratio and mints LP tokens: your share of both reserves and of the 0.25% trade fees.</p>
+    <label class="field"><span>SOL to deposit</span><input id="lp-amt" aria-label="Liquidity SOL amount" inputmode="decimal" placeholder="e.g. 0.02" autocomplete="off"></label>
+    <p class="small" id="lp-quote" data-testid="lp-quote">Enter an amount to see the matching scUSDC.</p>
+    <button id="deposit" class="btn wide">Add liquidity</button>
+  </section>
+  <section class="card" id="pos-card" hidden>
+    <h2>3 · Your liquidity</h2>
+    <dl class="grid"><dt>LP tokens</dt><dd class="mono" data-testid="lp-bal">0</dd><dt>Pool share</dt><dd class="mono" data-testid="lp-share">0%</dd><dt>Worth</dt><dd class="mono" data-testid="lp-worth">–</dd></dl>
+    <label class="field"><span>Percent of LP to withdraw</span><input id="wd-pct" aria-label="Percent of LP to withdraw" inputmode="decimal" placeholder="e.g. 50" autocomplete="off"></label>
+    <button id="withdraw" class="btn wide">Remove liquidity</button>
+  </section>
+  <section class="card"><h2>Status</h2><p data-testid="status" id="status" class="break small">Ready.</p></section>
+  <footer class="center small">Devnet only. Transactions are built from the program's IDL with @coral-xyz/anchor 0.32.1 and @solana/web3.js 1.98.4. Source: <a href="https://github.com/Blockchains/raydium-cp-swap/tree/sol-college-devnet/solcollege-devnet">Blockchains/raydium-cp-swap</a>.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
